@@ -1,0 +1,21 @@
+{
+  "name": "planning-poker",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "backend",
+    "frontend",
+    "e2e"
+  ],
+  "scripts": {
+    "dev": "docker compose up",
+    "dev:build": "docker compose up --build",
+    "dev:local": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w @scrumpoker/shared && npm run build -w backend && npm run build -w frontend",
+    "test:e2e": "npm run test -w e2e",
+    "lint": "npm run lint -w backend && npm run lint -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

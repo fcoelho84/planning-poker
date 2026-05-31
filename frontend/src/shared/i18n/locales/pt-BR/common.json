@@ -1,0 +1,16 @@
+{
+  "app.title": "Scrum Machine",
+  "home.createRoom": "Criar Sala",
+  "modal.usernamePlaceholder": "Seu nome",
+  "modal.create": "Criar",
+  "modal.join": "Entrar",
+  "modal.usernameRequired": "Nome é obrigatório",
+  "modal.usernameTooLong": "Nome deve ter no máximo {{max}} caracteres",
+  "room.reset": "Reiniciar",
+  "room.roll": "Rolar",
+  "room.spectator": "Modo Espectador",
+  "room.spectatorActive": "Sair do Modo Espectador",
+  "error.roomFull": "Esta sala está cheia (máximo {{max}} usuários).",
+  "error.generic": "Algo deu errado. Tente novamente.",
+  "language.label": "Idioma"
+}

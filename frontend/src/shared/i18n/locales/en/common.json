@@ -1,0 +1,16 @@
+{
+  "app.title": "Scrum Machine",
+  "home.createRoom": "Create Room",
+  "modal.usernamePlaceholder": "Your name",
+  "modal.create": "Create",
+  "modal.join": "Join",
+  "modal.usernameRequired": "Name is required",
+  "modal.usernameTooLong": "Name must be at most {{max}} characters",
+  "room.reset": "Reset",
+  "room.roll": "Roll",
+  "room.spectator": "Spectator Mode",
+  "room.spectatorActive": "Leave Spectator Mode",
+  "error.roomFull": "This room is full (maximum {{max}} users).",
+  "error.generic": "Something went wrong. Please try again.",
+  "language.label": "Language"
+}

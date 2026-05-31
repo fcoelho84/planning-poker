@@ -1,0 +1,12 @@
+variable "aws_region" { type = string }
+variable "vpc_cidr" { type = string }
+variable "redis_node_type" { type = string }
+variable "cors_origin" { type = string }
+variable "roll_animation_ms" { type = number }
+variable "max_users" { type = number }
+variable "max_username_length" { type = number }
+variable "socket_path" { type = string }
+variable "backend_cpu" { type = number }
+variable "backend_memory" { type = number }
+variable "frontend_cpu" { type = number }
+variable "frontend_memory" { type = number }

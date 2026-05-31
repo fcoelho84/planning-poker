@@ -1,0 +1,54 @@
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      NODE_ENV: test
+      PORT: 3001
+      REDIS_URL: redis://redis:6379
+      CORS_ORIGIN: http://frontend
+      ROLL_ANIMATION_MS: 2500
+      MAX_USERS: 12
+      MAX_USERNAME_LENGTH: 10
+      SOCKET_PATH: /socket.io
+    ports:
+      - "3001:3001"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_URL: http://backend:3001
+        VITE_SOCKET_URL: http://localhost:3001
+        VITE_ROLL_ANIMATION_MS: 2500
+        VITE_DEFAULT_LOCALE: en
+        VITE_SUPPORTED_LOCALES: en,pt-BR,es
+        VITE_MAX_USERS: 12
+        VITE_MAX_USERNAME_LENGTH: 10
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+  e2e:
+    build:
+      context: .
+      dockerfile: e2e/Dockerfile
+    environment:
+      E2E_BASE_URL: http://frontend
+    depends_on:
+      - frontend
+      - backend

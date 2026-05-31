@@ -1,0 +1,12 @@
+aws_region          = "us-east-1"
+vpc_cidr            = "10.0.0.0/16"
+redis_node_type     = "cache.t3.micro"
+cors_origin         = "https://scrumpoker.example.com"
+roll_animation_ms   = 2500
+max_users           = 12
+max_username_length = 10
+socket_path         = "/socket.io"
+backend_cpu         = 256
+backend_memory      = 512
+frontend_cpu        = 256
+frontend_memory     = 512

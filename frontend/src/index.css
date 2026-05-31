@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-casino-bg text-casino-text antialiased min-h-screen;
+}
+
+#root {
+  @apply min-h-screen;
+}
